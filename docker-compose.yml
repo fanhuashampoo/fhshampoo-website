@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fanhua
+      POSTGRES_USER: fanhua
+      POSTGRES_PASSWORD: fanhua_local_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - fanhua_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fanhua -d fanhua"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  fanhua_pgdata:
