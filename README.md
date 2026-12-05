@@ -50,3 +50,4 @@ npm run check
 - 所有密钥仅放服务端环境变量，不使用 `NEXT_PUBLIC_*`。
 
 完整运营与部署说明见 [后台指南](docs/ADMIN-GUIDE.md) 和 [部署指南](docs/DEPLOYMENT.md)。
+# fhshampoo-website
